@@ -1,3 +1,3 @@
 # tr181-logical
 
-Plugin which supports a proposal for a Logical Interface concept.
+tr181 based logical interface manager
