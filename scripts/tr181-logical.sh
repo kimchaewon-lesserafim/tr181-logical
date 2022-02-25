@@ -1,5 +1,5 @@
 #!/bin/sh
-
+ulimit -c unlimited
 name="tr181-logical"
 
 case $1 in
