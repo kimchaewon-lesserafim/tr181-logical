@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.2.0 - 2022-09-27(12:13:25 +0000)
+
+### New
+
+- Configuration mod according to the ip-wan6
+
 ## Release v0.1.4 - 2022-07-04(15:23:09 +0000)
 
 ### Other
