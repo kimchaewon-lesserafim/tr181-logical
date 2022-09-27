@@ -2,7 +2,7 @@
     object Logical.Interface {
         instance add (Alias = "wan") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.2.";
+            parameter 'LowerLayers' = "Device.IP.Interface.2.,Device.IP.Interface.6.";
         }
         instance add (Alias = "lan") {
             parameter 'Enable' = true;
