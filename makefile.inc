@@ -41,4 +41,4 @@ DOCDIR ?= $(PREFIX)share/doc/tr181-logical
 PROCMONDIR ?= $(PREFIX)lib/processmonitor/scripts
 
 # default config options
-CONFIG_SAH_AMX_TR181_LOGICAL_ORDER ?= 30
+CONFIG_SAH_AMX_TR181_LOGICAL_ORDER ?= 21
