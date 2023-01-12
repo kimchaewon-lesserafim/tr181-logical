@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.1 - 2023-01-12(12:56:57 +0000)
+
+### Other
+
+- Add logical interface defaults for voip/iptv/mgmt
+
 ## Release v0.3.0 - 2023-01-05(11:53:59 +0000)
 
 ### New
