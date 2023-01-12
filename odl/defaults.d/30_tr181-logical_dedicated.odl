@@ -1,0 +1,16 @@
+%populate {
+    object Logical.Interface {
+        instance add (Alias = "voip") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "Device.IP.Interface.9.";
+        }
+        instance add (Alias = "mgmt") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "Device.IP.Interface.11.";
+        }
+        instance add (Alias = "iptv") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "Device.IP.Interface.10.";
+        }
+    }
+}
