@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.2 - 2023-01-19(15:18:30 +0000)
+
+### Other
+
+- Use correct default value for Logical.Interface.wan.LowerLayers
+
 ## Release v0.3.1 - 2023-01-12(12:56:57 +0000)
 
 ### Other
