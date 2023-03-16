@@ -1,0 +1,8 @@
+%populate {
+    object Logical.Interface {
+        instance add (Alias = "lan") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "Device.IP.Interface.2.";
+        }
+    }
+}
