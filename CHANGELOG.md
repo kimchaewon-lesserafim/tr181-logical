@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.3.4 - 2023-03-16(14:20:55 +0000)
+
+### Other
+
+- Add AP config files
+
 ## Release v0.3.3 - 2023-03-09(12:13:59 +0000)
 
 ### Other
