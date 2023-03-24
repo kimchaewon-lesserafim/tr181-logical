@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.4.0 - 2023-03-24(08:51:17 +0000)
+
+### New
+
+- Model LANManager functionality in TR181-Logical
+
 ## Release v0.3.5 - 2023-03-17(18:44:31 +0000)
 
 ### Other
