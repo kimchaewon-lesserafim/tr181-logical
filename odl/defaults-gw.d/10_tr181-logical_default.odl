@@ -3,10 +3,12 @@
         instance add (Alias = "wan") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "Device.IP.Interface.2.";
+            parameter 'Tags' = "wan";
         }
         instance add (Alias = "lan") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "Device.IP.Interface.3.";
+            parameter 'Tags' = "lan";
         }
     }
 }

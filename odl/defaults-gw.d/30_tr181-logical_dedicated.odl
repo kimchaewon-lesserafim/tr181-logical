@@ -3,14 +3,17 @@
         instance add (Alias = "voip") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "Device.IP.Interface.9.";
+            parameter 'Tags' = "wan";
         }
         instance add (Alias = "mgmt") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "Device.IP.Interface.11.";
+            parameter 'Tags' = "wan";
         }
         instance add (Alias = "iptv") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "Device.IP.Interface.10.";
+            parameter 'Tags' = "wan";
         }
     }
 }

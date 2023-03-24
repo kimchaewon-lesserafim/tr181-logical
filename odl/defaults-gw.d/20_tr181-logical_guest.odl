@@ -3,6 +3,7 @@
         instance add (Alias = "guest") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "Device.IP.Interface.4.";
+            parameter 'Tags' = "lan";
         }
     }
 }

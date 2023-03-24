@@ -81,6 +81,15 @@
                on action list call stats_object_list;
                on action describe call stats_object_describe;
             }
+
+            /**
+             * The tags for this logical interface.
+             * The tag 'lan' is used to indicated this interface is part of a downstream interface hierarchy.
+             * The tag 'wan' is used to indicated this interface is part of an upstream interface hierarchy.
+             *
+             * @version 1.0
+             */
+            %protected %persistent ssv_string Tags = "lan";
         }
     }
 }
