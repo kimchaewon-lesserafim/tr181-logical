@@ -71,10 +71,16 @@ extern "C" {
 #include <amxc/amxc_macros.h>
 #include <amxc/amxc.h>
 #include <amxp/amxp.h>
+#include <time.h>
 
 #include <amxd/amxd_dm.h>
 #include <amxd/amxd_types.h>
 #include <amxo/amxo.h>
+
+typedef struct {
+    uint32_t last_change;
+    amxd_object_t* obj;
+} logical_intf_priv_t;
 
 int _tr181_logical_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
 
@@ -93,6 +99,27 @@ void _logical_interface_disabled(const char* const sig_name,
 void _logical_interface_added(const char* const sig_name,
                               const amxc_var_t* const data,
                               void* const priv);
+
+logical_intf_priv_t* logical_intf_priv_t_ctor(amxd_object_t* intf);
+
+amxd_status_t _lastchange_on_read(amxd_object_t* const object,
+                                  amxd_param_t* const param,
+                                  amxd_action_t reason,
+                                  const amxc_var_t* const args,
+                                  amxc_var_t* const retval,
+                                  void* priv);
+
+uint32_t get_system_uptime(void);
+
+amxd_status_t _interface_destroy(amxd_object_t* intf,
+                                 amxd_param_t* param,
+                                 amxd_action_t reason,
+                                 const amxc_var_t* const args,
+                                 amxc_var_t* const retval,
+                                 void* priv);
+
+void logical_interface_destructor(logical_intf_priv_t* priv);
+
 #ifdef __cplusplus
 }
 #endif

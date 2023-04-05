@@ -60,8 +60,10 @@
 **
 ****************************************************************************/
 #include <stdlib.h>
+#include <sys/sysinfo.h>
 
 #include <debug/sahtrace.h>
+#include <debug/sahtrace_macros.h>
 
 #include <amxc/amxc.h>
 #include <amxp/amxp.h>
@@ -72,6 +74,8 @@
 #include <amxd/amxd_transaction.h>
 
 #include "tr181-logical_priv.h"
+
+#define ME "logical-intf"
 
 static void logical_interface_status(amxd_object_t* obj, bool enable) {
     amxd_trans_t transaction;
@@ -112,8 +116,112 @@ void _logical_interface_disabled(UNUSED const char* const sig_name,
 void _logical_interface_added(UNUSED const char* const sig_name,
                               const amxc_var_t* const data,
                               UNUSED void* const priv) {
+    SAH_TRACEZ_IN(ME);
+    logical_intf_priv_t* intf = NULL;
     amxd_dm_t* dm = logical_get_dm();
     amxd_object_t* obj = amxd_dm_signal_get_object(dm, data);
     amxd_object_t* inst = amxd_object_get_instance(obj, NULL, GET_UINT32(data, "index"));
     logical_interface_status(inst, amxd_object_get_value(bool, inst, "Enable", NULL));
+    intf = logical_intf_priv_t_ctor(inst);
+    when_null_trace(intf, exit, ERROR, "Failed to create interface priv structure");
+    inst->priv = intf;
+
+exit:
+    SAH_TRACEZ_OUT(ME);
+    return;
+}
+
+uint32_t get_system_uptime(void) {
+    uint32_t uptime = 0;
+    struct sysinfo info;
+    when_failed_trace(sysinfo(&info), exit, ERROR, "Could not read total uptime of the system");
+    uptime = info.uptime;
+exit:
+    return uptime;
+}
+
+logical_intf_priv_t* logical_intf_priv_t_ctor(amxd_object_t* intf) {
+    SAH_TRACEZ_IN(ME);
+    logical_intf_priv_t* priv = NULL;
+
+    when_null(intf, exit);
+    priv = (logical_intf_priv_t*) calloc(1, sizeof(logical_intf_priv_t));
+    when_null(priv, exit);
+
+    priv->last_change = get_system_uptime();
+    priv->obj = intf;
+
+exit:
+    SAH_TRACEZ_OUT(ME);
+    return priv;
+}
+
+amxd_status_t _lastchange_on_read(amxd_object_t* const object,
+                                  UNUSED amxd_param_t* const param,
+                                  amxd_action_t reason,
+                                  UNUSED const amxc_var_t* const args,
+                                  amxc_var_t* const retval,
+                                  UNUSED void* priv) {
+    SAH_TRACEZ_IN(ME);
+    amxd_status_t rv = amxd_status_unknown_error;
+    logical_intf_priv_t* intf_priv = NULL;
+    uint32_t since_change = 0;
+    uint32_t uptime = 0;
+
+    if(reason != action_param_read) {
+        SAH_TRACEZ_NOTICE(ME, "wrong reason, expected action_param_read(%d) got %d", action_param_read, reason);
+        rv = amxd_status_invalid_action;
+        goto exit;
+    }
+
+    when_null_trace(object, skip, ERROR, "object can not be NULL");
+    // when a parent object of port gets read,
+    // this function will also be called for the template object
+    when_null(object->priv, skip);
+    intf_priv = (logical_intf_priv_t*) object->priv;
+    uptime = get_system_uptime();
+    when_true_trace(uptime < intf_priv->last_change, skip, ERROR, "UpTime is smaller than last change");
+    since_change = uptime - intf_priv->last_change;
+    rv = amxd_status_ok;
+
+skip:
+    when_failed_trace(amxc_var_set_uint32_t(retval, since_change),
+                      exit, ERROR, "failed to set parameter lastchange");
+exit:
+    SAH_TRACEZ_OUT(ME);
+    return rv;
+}
+
+amxd_status_t _interface_destroy(amxd_object_t* intf,
+                                 UNUSED amxd_param_t* param,
+                                 amxd_action_t reason,
+                                 UNUSED const amxc_var_t* const args,
+                                 UNUSED amxc_var_t* const retval,
+                                 UNUSED void* priv) {
+    SAH_TRACEZ_IN(ME);
+    amxd_status_t status = amxd_status_unknown_error;
+    logical_intf_priv_t* intf_priv = NULL;
+
+    when_false_trace(reason == action_object_destroy, exit, NOTICE, "Wrong reason, expected action_object_destroy(%d) got %d", action_object_destroy, reason);
+
+    when_null_trace(intf, exit, ERROR, "Interface can not be NULL");
+    intf_priv = (logical_intf_priv_t*) intf->priv;
+    when_null_trace(intf_priv, exit, ERROR, "intf_priv has not been allocated");
+    SAH_TRACEZ_INFO(ME, "Deleting interface %s", amxd_object_get_name(intf, AMXD_OBJECT_NAMED));
+    logical_interface_destructor(intf_priv);
+    intf->priv = NULL;
+    status = amxd_status_ok;
+
+exit:
+    SAH_TRACEZ_OUT(ME);
+    return status;
+}
+
+void logical_interface_destructor(logical_intf_priv_t* priv) {
+    SAH_TRACEZ_IN(ME);
+    if(priv != NULL) {
+        free(priv);
+        priv = NULL;
+    }
+    SAH_TRACEZ_OUT(ME);
 }

@@ -12,6 +12,7 @@
          * @version V1.0
          */
         %persistent object Interface[] {
+            on action destroy call interface_destroy;
 
             /**
              * The number of entries in the Interface table.
@@ -61,7 +62,9 @@
              * The accumulated time in seconds since the interface entered its current operational state.
              * @version V1.0
              */
-            %read-only uint32 LastChange;
+            %read-only uint32 LastChange {
+                on action read call lastchange_on_read;
+            }
 
             /**
              * Comma-separated list (maximum number of characters 1024) of strings. Each list item MUST be the Path Name of an interface object that is stacked immediately below this interface object.
