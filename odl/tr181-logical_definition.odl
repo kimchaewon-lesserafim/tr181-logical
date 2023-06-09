@@ -92,7 +92,7 @@
              *
              * @version 1.0
              */
-            %protected %persistent ssv_string Tags = "lan";
+            %read-only %protected %persistent ssv_string Tags = "lan";
         }
     }
 }
