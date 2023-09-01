@@ -47,7 +47,7 @@ import "mod-logical-api.so" as "mod_logical_api";
 
 include "${name}_definition.odl";
 
-include "subnet.odl";
+#include "subnet.odl";
 
 %define {
     entry-point mod_nm.mod_netmodel_main;
