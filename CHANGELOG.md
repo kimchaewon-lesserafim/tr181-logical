@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.5.1 - 2023-09-01(13:54:10 +0000)
+
+### Other
+
+- tr181-logical: 'make doc' triggers error about subnet.odl
+
 ## Release v0.5.0 - 2023-06-09(08:35:23 +0000)
 
 ### New
