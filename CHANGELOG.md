@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.5.3 - 2023-09-29(11:34:07 +0000)
+
+### Fixes
+
+- X_PRPL-ORG_ prefix instead of X_PRPL-COM_ in Device.Logical
+
 ## Release v0.5.2 - 2023-09-29(07:06:47 +0000)
 
 ### Other
