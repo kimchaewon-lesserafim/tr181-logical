@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.5.2 - 2023-09-29(07:06:47 +0000)
+
+### Other
+
+- Check index of the IP.Interface.i. and the Logcal.Interface.i.
+
 ## Release v0.5.1 - 2023-09-01(13:54:10 +0000)
 
 ### Other
