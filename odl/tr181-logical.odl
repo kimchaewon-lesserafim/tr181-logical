@@ -4,7 +4,7 @@
     storage-path = "${rw_data_path}/${name}";
 
     // prefix for vendor specific objects and/or parameters
-    prefix_ = "X_PRPL-ORG_";
+    prefix_ = "X_PRPL-COM_";
 
     import-dbg = false;
     odl = {
