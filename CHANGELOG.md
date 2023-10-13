@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.6.0 - 2023-10-13(15:16:28 +0000)
+
+### New
+
+- [amxrt][no-root-user][capability drop]tr181-logical must be adapted to run as non-root and lmited capabilities
+
 ## Release v0.5.4 - 2023-10-13(13:49:07 +0000)
 
 ### Changes
