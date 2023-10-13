@@ -45,7 +45,7 @@ import "mod-dmstats.so";
 import "mod-dmext.so";
 import "mod-netmodel.so" as "mod_nm";
 import "mod-logical-api.so" as "mod_logical_api";
-
+#include "tr181-logical_caps.odl";
 include "${name}_definition.odl";
 
 #include "subnet.odl";
