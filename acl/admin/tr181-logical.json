@@ -1,0 +1,6 @@
+{
+    "Device.Logical.Interface.[Alias=='wan'].": {
+        "Order": 1,
+        "Param": "r--n"
+    }
+}
