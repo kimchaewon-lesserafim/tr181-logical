@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.6.1 - 2023-10-24(14:08:06 +0000)
+
+### Other
+
+- - [ACL][webui] Fix missing ACL for webui test / delete webui.json
+
 ## Release v0.6.0 - 2023-10-13(15:16:28 +0000)
 
 ### New
