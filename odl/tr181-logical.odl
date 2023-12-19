@@ -34,25 +34,16 @@
         Tags = "logical",
         Prefix = ""
     };
-
-    // Default MIB directory
-    default_mib_dir = "/etc/amx/${name}/mibs/";
 }
  
-
 import "${name}.so" as "${name}";
 import "mod-dmstats.so";
 import "mod-dmext.so";
 import "mod-netmodel.so" as "mod_nm";
-import "mod-logical-api.so" as "mod_logical_api";
 #include "tr181-logical_caps.odl";
 include "${name}_definition.odl";
-
-#include "subnet.odl";
 
 %define {
     entry-point mod_nm.mod_netmodel_main;
     entry-point tr181-logical.tr181_logical_main;
-    entry-point mod_logical_api.logical_api_main;
-
 }
