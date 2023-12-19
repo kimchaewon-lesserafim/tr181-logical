@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.6.2 - 2023-12-19(11:23:09 +0000)
+
+### Changes
+
+- tr181-logical fails to set DNS hostname at startup
+
 ## Release v0.6.1 - 2023-10-24(14:08:06 +0000)
 
 ### Other
