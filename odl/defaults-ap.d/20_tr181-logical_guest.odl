@@ -2,7 +2,7 @@
     object Logical.Interface {
         instance add (Alias = "guest") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.3.";
+            parameter 'LowerLayers' = "${ip_intf_guest}";
         }
     }
 }

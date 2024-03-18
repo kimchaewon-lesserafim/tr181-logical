@@ -2,11 +2,11 @@
     object Logical.Interface {
         instance add (Alias = "lan") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.2.";
+            parameter 'LowerLayers' = "${ip_intf_lan}";
         }
         instance add (Alias = "wan") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.2.";
+            parameter 'LowerLayers' = "${ip_intf_lan}";
         }
     }
 }

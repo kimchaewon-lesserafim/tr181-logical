@@ -2,17 +2,17 @@
     object Logical.Interface {
         instance add (Alias = "voip") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.9.";
+            parameter 'LowerLayers' = "${ip_intf_voip}";
             parameter 'Tags' = "wan";
         }
         instance add (Alias = "mgmt") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.11.";
+            parameter 'LowerLayers' = "${ip_intf_mgmt}";
             parameter 'Tags' = "wan";
         }
         instance add (Alias = "iptv") {
             parameter 'Enable' = true;
-            parameter 'LowerLayers' = "Device.IP.Interface.10.";
+            parameter 'LowerLayers' = "${ip_intf_iptv}";
             parameter 'Tags' = "wan";
         }
     }
