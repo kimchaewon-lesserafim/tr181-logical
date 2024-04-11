@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.7.2 - 2024-04-11(11:46:38 +0000)
+
+### Other
+
+- [TR181-logical] Enable upgrade persistency to keep WAN up after upgrade
+
 ## Release v0.7.1 - 2024-04-10(07:09:42 +0000)
 
 ### Changes
