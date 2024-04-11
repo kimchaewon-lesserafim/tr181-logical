@@ -10,6 +10,7 @@
     prefix_ = "X_PRPL-COM_";
 
     import-dbg = false;
+    dm-events-before-start = true;
     odl = {
         load-dm-events = true,
         dm-load = true,
@@ -18,6 +19,10 @@
         dm-save-delay = 1000,
         dm-defaults = "defaults.d/",
         directory = "${storage-path}/odl"
+    };
+
+    pcm_svc_config = {
+        "Objects" = "Logical",
     };
 
     sahtrace = {
@@ -43,6 +48,7 @@ import "mod-dmext.so";
 import "mod-netmodel.so" as "mod_nm";
 #include "tr181-logical_caps.odl";
 include "${name}_definition.odl";
+#include "mod_pcm_svc.odl";
 
 %define {
     entry-point mod_nm.mod_netmodel_main;

@@ -24,7 +24,9 @@
              * Enables or disables the interface.
              * @version V1.0
              */
-            %persistent bool Enable;
+            %persistent bool Enable {
+                userflags %upc;
+            }
 
             /**
              * The current operational state of the interface (see [Section 4.2.2/TR-181i2]). Enumeration of:
@@ -73,6 +75,7 @@
              */
             %persistent string LowerLayers {
                  on action validate call check_maximum_length 1024;
+                 userflags %upc;
             }
 
             /**
