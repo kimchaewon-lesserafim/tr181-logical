@@ -22,7 +22,7 @@
     };
 
     pcm_svc_config = {
-        "Objects" = "Logical",
+        "Objects" = "Logical"
     };
 
     sahtrace = {
