@@ -1,0 +1,9 @@
+%populate {
+    object Logical.Interface {
+        instance add (Alias = "lcm") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "${ip_intf_lcm}";
+            parameter 'Tags' = "lan";
+        }
+    }
+}
