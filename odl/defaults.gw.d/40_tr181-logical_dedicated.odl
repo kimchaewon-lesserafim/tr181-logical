@@ -1,16 +1,16 @@
 %populate {
     object Logical.Interface {
-        instance add (Alias = "voip") {
+        instance add (Alias = "voip", Name = "voip") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_voip}";
             parameter 'Tags' = "wan";
         }
-        instance add (Alias = "mgmt") {
+        instance add (Alias = "mgmt", Name = "mgmt") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_mgmt}";
             parameter 'Tags' = "wan";
         }
-        instance add (Alias = "iptv") {
+        instance add (Alias = "iptv", Name = "iptv") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_iptv}";
             parameter 'Tags' = "wan";

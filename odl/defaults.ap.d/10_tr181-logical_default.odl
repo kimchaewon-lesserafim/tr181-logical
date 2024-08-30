@@ -1,10 +1,10 @@
 %populate {
     object Logical.Interface {
-        instance add (Alias = "lan") {
+        instance add (Alias = "lan", Name = "lan") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_lan}";
         }
-        instance add (Alias = "wan") {
+        instance add (Alias = "wan", Name = "wan") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_lan}";
         }

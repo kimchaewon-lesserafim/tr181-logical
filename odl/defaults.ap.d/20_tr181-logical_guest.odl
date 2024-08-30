@@ -1,6 +1,6 @@
 %populate {
     object Logical.Interface {
-        instance add (Alias = "guest") {
+        instance add (Alias = "guest", Name = "guest") {
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_guest}";
         }

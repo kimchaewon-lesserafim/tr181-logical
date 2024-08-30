@@ -56,7 +56,7 @@
              * The textual name of the interface as assigned by the CPE.
              * @version V1.0
              */
-            %read-only string Name{
+            %unique %key string Name{
                 on action validate call check_maximum_length 64;
             }
 
