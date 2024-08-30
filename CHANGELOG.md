@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.0 - 2024-08-30(10:43:36 +0000)
+
+### Breaking
+
+- TR-181: Device.Logical data model issues 19.03.2024
+
 ## Release v0.8.2 - 2024-08-06(08:19:40 +0000)
 
 ### Other
