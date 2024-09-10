@@ -60,6 +60,14 @@
                 on action validate call check_maximum_length 64;
             }
 
+               /**
+             * The NetDev name of the interface.
+             * @version V1.0
+             */
+            %protected %read-only string NetDevName{
+                on action validate call check_maximum_length 64;
+            }
+
             /**
              * The accumulated time in seconds since the interface entered its current operational state.
              * @version V1.0
@@ -109,4 +117,8 @@
 
     on event "dm:instance-added" call logical_interface_added
         filter 'path == "Logical.Interface."';
+
+    on event "dm:object-changed" call logical_interface_lower_layers_changed
+        filter 'path matches "Logical.Interface.[0-9]+\.$" && contains("parameters.LowerLayers")';
+
 }

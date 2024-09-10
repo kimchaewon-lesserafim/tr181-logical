@@ -62,6 +62,7 @@
 
 #include <debug/sahtrace.h>
 
+#include "netmodel/common_api.h"
 #include "tr181-logical_priv.h"
 
 #define ME "logical"
@@ -102,10 +103,12 @@ int _tr181_logical_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser) {
     switch(reason) {
     case AMXO_START:
         retval = logical_init(dm, parser);
+        netmodel_initialize();
         break;
 
     case AMXO_STOP:
         retval = logical_cleanup(dm, parser);
+        netmodel_cleanup();
         break;
     }
 

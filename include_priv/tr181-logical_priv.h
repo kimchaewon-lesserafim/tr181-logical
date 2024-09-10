@@ -76,9 +76,11 @@ extern "C" {
 #include <amxd/amxd_dm.h>
 #include <amxd/amxd_types.h>
 #include <amxo/amxo.h>
+#include <netmodel/client.h>
 
 typedef struct {
     uint32_t last_change;
+    netmodel_query_t* netdevname_query;
     amxd_object_t* obj;
 } logical_intf_priv_t;
 
@@ -87,6 +89,8 @@ int _tr181_logical_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
 amxd_dm_t* logical_get_dm(void);
 amxo_parser_t* logical_get_parser(void);
 amxc_var_t* logical_get_config(void);
+
+int logical_interface_set_netdevname(amxd_object_t* intf_obj, const char* name);
 
 void _logical_interface_enabled(const char* const sig_name,
                                 const amxc_var_t* const data,
@@ -99,6 +103,10 @@ void _logical_interface_disabled(const char* const sig_name,
 void _logical_interface_added(const char* const sig_name,
                               const amxc_var_t* const data,
                               void* const priv);
+
+void _logical_interface_lower_layers_changed(const char* const sig_name,
+                                             const amxc_var_t* const data,
+                                             void* const priv);
 
 logical_intf_priv_t* logical_intf_priv_t_ctor(amxd_object_t* intf);
 

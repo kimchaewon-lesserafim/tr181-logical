@@ -74,6 +74,7 @@
 #include <amxd/amxd_transaction.h>
 
 #include "tr181-logical_priv.h"
+#include "netmodel_intf_name.h"
 
 #define ME "logical-intf"
 
@@ -97,12 +98,33 @@ static void logical_interface_status(amxd_object_t* obj, bool enable) {
     amxd_trans_clean(&transaction);
 }
 
+int logical_interface_set_netdevname(amxd_object_t* intf_obj, const char* name) {
+    amxd_trans_t* trans = NULL;
+    int rv = -1;
+
+    rv = amxd_trans_new(&trans);
+    when_failed_trace(rv, exit, ERROR, "Failed to allocate memory for transaction");
+
+    amxd_trans_set_attr(trans, amxd_tattr_change_ro, true);
+    amxd_trans_set_attr(trans, amxd_tattr_change_prot, true);
+    amxd_trans_select_object(trans, intf_obj);
+    amxd_trans_set_value(cstring_t, trans, "NetDevName", name);
+
+    rv = amxd_trans_apply(trans, logical_get_dm());
+    when_failed_trace(rv, exit, ERROR, "Failed to set new interface name '%s' in datamodel, return '%d'", name, rv);
+
+exit:
+    amxd_trans_delete(&trans);
+    return rv;
+}
+
 void _logical_interface_enabled(UNUSED const char* const sig_name,
                                 const amxc_var_t* const data,
                                 UNUSED void* const priv) {
     amxd_dm_t* dm = logical_get_dm();
     amxd_object_t* obj = amxd_dm_signal_get_object(dm, data);
     logical_interface_status(obj, true);
+    netmodel_open_query(obj);
 }
 
 void _logical_interface_disabled(UNUSED const char* const sig_name,
@@ -111,6 +133,7 @@ void _logical_interface_disabled(UNUSED const char* const sig_name,
     amxd_dm_t* dm = logical_get_dm();
     amxd_object_t* obj = amxd_dm_signal_get_object(dm, data);
     logical_interface_status(obj, false);
+    netmodel_close_query(obj, true);
 }
 
 void _logical_interface_added(UNUSED const char* const sig_name,
@@ -125,9 +148,21 @@ void _logical_interface_added(UNUSED const char* const sig_name,
     intf = logical_intf_priv_t_ctor(inst);
     when_null_trace(intf, exit, ERROR, "Failed to create interface priv structure");
     inst->priv = intf;
-
+    netmodel_open_query(inst);
 exit:
     SAH_TRACEZ_OUT(ME);
+    return;
+}
+
+void _logical_interface_lower_layers_changed(UNUSED const char* const sig_name,
+                                             const amxc_var_t* const data,
+                                             UNUSED void* const priv) {
+    amxd_dm_t* dm = logical_get_dm();
+    amxd_object_t* obj = amxd_dm_signal_get_object(dm, data);
+    when_null_trace(obj, exit, ERROR, "Failed to get interface object");
+    SAH_TRACEZ_INFO(ME, "Changing LowerLayer from '%s' to '%s'", GETP_CHAR(data, "parameters.LowerLayers.from"), GETP_CHAR(data, "parameters.LowerLayers.to"));
+    netmodel_open_query(obj);
+exit:
     return;
 }
 
@@ -200,13 +235,18 @@ amxd_status_t _interface_destroy(amxd_object_t* intf,
                                  UNUSED void* priv) {
     SAH_TRACEZ_IN(ME);
     amxd_status_t status = amxd_status_unknown_error;
+    amxd_object_type_t intf_type = amxd_object_invalid;
     logical_intf_priv_t* intf_priv = NULL;
 
     when_false_trace(reason == action_object_destroy, exit, NOTICE, "Wrong reason, expected action_object_destroy(%d) got %d", action_object_destroy, reason);
 
+    intf_type = amxd_object_get_type(intf);
+    when_false_trace(intf_type == amxd_object_instance, exit, NOTICE, "Wrong type, expected amxd_object_instance(%d) got %d", amxd_object_instance, intf_type);
+
     when_null_trace(intf, exit, ERROR, "Interface can not be NULL");
     intf_priv = (logical_intf_priv_t*) intf->priv;
     when_null_trace(intf_priv, exit, ERROR, "intf_priv has not been allocated");
+    netmodel_close_query(intf, false);
     SAH_TRACEZ_INFO(ME, "Deleting interface %s", amxd_object_get_name(intf, AMXD_OBJECT_NAMED));
     logical_interface_destructor(intf_priv);
     intf->priv = NULL;
