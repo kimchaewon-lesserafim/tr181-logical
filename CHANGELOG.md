@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.2 - 2024-09-11(16:03:42 +0000)
+
+### Other
+
+- - [Tr181-logical] Logical Manager Interface Statistics are not getting updated from NetDev statistics
+
 ## Release v1.0.1 - 2024-09-10(07:13:36 +0000)
 
 ### Other
