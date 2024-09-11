@@ -1,0 +1,14 @@
+%populate {
+    object Logical.Interface {
+        instance add (Alias = "wan", Name = "wan") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "Device.IP.Interface.1.";
+            parameter 'Tags' = "wan";
+        }
+        instance add (Alias = "lan", Name = "lan") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "Device.IP.Interface.2.";
+            parameter 'Tags' = "lan";
+        }
+    }
+}
