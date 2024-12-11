@@ -35,22 +35,10 @@ install: all
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_mapping.odl $(DEST)/etc/amx/tr181-device/extensions/01_device-logical_mapping.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_caps.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_caps.odl
-ifeq ($(CONFIG_GATEWAY),y)
 	$(INSTALL) -d -m 0755 $(DEST)//etc/amx/$(COMPONENT)/defaults.gw.d
 	$(foreach odl,$(wildcard odl/defaults.gw.d/*.odl), $(INSTALL) -D -p -m 0644 $(odl) $(DEST)/etc/amx/$(COMPONENT)/defaults.gw.d/;)
-endif
-ifeq ($(CONFIG_ACCESSPOINT),y)
 	$(INSTALL) -d -m 0755 $(DEST)//etc/amx/$(COMPONENT)/defaults.ap.d
 	$(foreach odl,$(wildcard odl/defaults.ap.d/*.odl), $(INSTALL) -D -p -m 0644 $(odl) $(DEST)/etc/amx/$(COMPONENT)/defaults.ap.d/;)
-endif
-ifeq ($(CONFIG_GATEWAY),y)
-	$(INSTALL) -d -m 0755 $(DEST)/etc/amx/$(COMPONENT)
-	ln -sfr $(DEST)/etc/amx/$(COMPONENT)/defaults.gw.d $(DEST)/etc/amx/$(COMPONENT)/defaults.d
-endif
-ifeq ($(and $(CONFIG_ACCESSPOINT),$(if $(CONFIG_GATEWAY),,y)),y)
-	$(INSTALL) -d -m 0755 $(DEST)/etc/amx/$(COMPONENT)
-	ln -sfr $(DEST)/etc/amx/$(COMPONENT)/defaults.ap.d $(DEST)/etc/amx/$(COMPONENT)/defaults.d
-endif
 	$(INSTALL) -d -m 0755 $(DEST)$(BINDIR)
 	ln -sfr $(DEST)$(BINDIR)/amxrt $(DEST)$(BINDIR)/$(COMPONENT)
 	$(INSTALL) -D -p -m 0660 acl/admin/$(COMPONENT).json $(DEST)$(ACLDIR)/admin/$(COMPONENT).json
@@ -62,24 +50,10 @@ package: all
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_definition.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_mapping.odl $(PKGDIR)/etc/amx/tr181-device/extensions/01_device-logical_mapping.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_caps.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_caps.odl
-ifeq ($(CONFIG_GATEWAY),y)
 	$(INSTALL) -d -m 0755 $(PKGDIR)//etc/amx/$(COMPONENT)/defaults.gw.d
 	$(INSTALL) -D -p -m 0644 odl/defaults.gw.d/*.odl $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.gw.d/
-endif
-ifeq ($(CONFIG_ACCESSPOINT),y)
 	$(INSTALL) -d -m 0755 $(PKGDIR)//etc/amx/$(COMPONENT)/defaults.ap.d
 	$(INSTALL) -D -p -m 0644 odl/defaults.ap.d/*.odl $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.ap.d/
-endif
-ifeq ($(CONFIG_GATEWAY),y)
-	$(INSTALL) -d -m 0755 $(PKGDIR)/etc/amx/$(COMPONENT)
-	rm -f $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.d
-	ln -sfr $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.gw.d $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.d
-endif
-ifeq ($(and $(CONFIG_ACCESSPOINT),$(if $(CONFIG_GATEWAY),,y)),y)
-	$(INSTALL) -d -m 0755 $(PKGDIR)/etc/amx/$(COMPONENT)
-	rm -f $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.d
-	ln -sfr $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.ap.d $(PKGDIR)/etc/amx/$(COMPONENT)/defaults.d
-endif
 	$(INSTALL) -d -m 0755 $(PKGDIR)$(BINDIR)
 	rm -f $(PKGDIR)$(BINDIR)/$(COMPONENT)
 	ln -sfr $(PKGDIR)$(BINDIR)/amxrt $(PKGDIR)$(BINDIR)/$(COMPONENT)
@@ -99,14 +73,10 @@ doc:
 	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
 	$(eval ODLFILES += odl/$(COMPONENT)_mapping.odl)
 	$(eval ODLFILES += odl/$(COMPONENT)_caps.odl)
-ifeq ($(CONFIG_GATEWAY),y)
 	# expand/substitute source wildcard instead of using destination directory: the destination directory can contain files from another artifact not intended for pcb_docgen use
 	$(eval ODLFILES += $(wildcard odl/defaults.gw.d/*.odl))
-endif
-ifeq ($(CONFIG_ACCESSPOINT),y)
 	# expand/substitute source wildcard instead of using destination directory: the destination directory can contain files from another artifact not intended for pcb_docgen use
 	$(eval ODLFILES += $(wildcard odl/defaults.ap.d/*.odl))
-endif
 
 	mkdir -p output/xml
 	mkdir -p output/html
