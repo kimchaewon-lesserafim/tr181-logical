@@ -1,0 +1,9 @@
+%populate {
+    object Logical.Interface {
+        instance add (Alias = "wan-cellular", Name = "wan-cellular") {
+            parameter 'Enable' = true;
+            parameter 'LowerLayers' = "${ip_intf_failover}";
+            parameter 'Tags' = "wan";
+        }
+    }
+}
