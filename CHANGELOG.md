@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.1.2 - 2025-03-13(11:45:01 +0000)
+
+### Other
+
+- - Test TR181_LOGICAL: test_logical_lower_layers is failed on mainline
+
 ## Release v1.1.1 - 2025-03-07(16:13:53 +0000)
 
 ### Other
