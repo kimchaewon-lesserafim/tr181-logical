@@ -1,0 +1,138 @@
+name: tr181-logical
+
+short_description: "logical interface plugin"
+long_description: "This plugin models the concept of logical interfaces in a TR181 interface hierarchy. It should allow the service to subscribe to a high level interface(wan, lan, guest) without having to deal with the underlying logic."
+
+type: plugin
+category: amx
+
+urls:
+  opensource: "https://gitlab.com/prpl-foundation/components/core/plugins/tr181-logical"
+
+licenses:
+- name: "BSD-2-Clause-Patent"
+
+configs:
+  CONFIG_SAH_AMX_TR181_LOGICAL:
+    super: True
+    default: y
+    type: bool
+    description: "Build a tr181 compatible logical plugin"
+  CONFIG_SAH_AMX_TR181_LOGICAL_ORDER:
+    depends: CONFIG_SAH_AMX_TR181_LOGICAL
+    default: 21
+    type: int
+    description: "Start up order for the tr181 logical plugin"
+  CONFIG_SAH_AMX_TR181_LOGICAL_RUN_AS_USER:
+    depends_on:
+      - CONFIG_SAH_AMX_TR181_LOGICAL
+    default: "tr181_app"
+    type: string
+    description: "User will be used for the tr181 logical plugin"
+  CONFIG_SAH_AMX_TR181_LOGICAL_RUN_AS_GROUP:
+    depends_on:
+      - CONFIG_SAH_AMX_TR181_LOGICAL
+    default: "tr181_app"
+    type: string
+    description: "Group will be used for the tr181 logical plugin"
+
+makefiles:
+  compile:
+    - directory: "src"
+    - directory: "odl"
+  clean:
+    - directory: "src"
+    - directory: "odl"
+    - directory: "test"
+    - directory: "doc"
+  doc:
+    - directory: "doc"
+      target: "doc"
+  test:
+    - directory: "test"
+      target: "run"
+    - directory: "test"
+      target: "coverage"
+
+artifacts:
+- source: "output/$(MACHINE)/$(COMPONENT).so"
+  destination: "/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so"
+  permissions: "0755"
+  version: False
+
+- source: "odl/$(COMPONENT).odl"
+  destination: "/etc/amx/$(COMPONENT)/$(COMPONENT).odl"
+  permissions: "0644"
+- source: "odl/$(COMPONENT)_definition.odl"
+  destination: "/etc/amx/$(COMPONENT)/$(COMPONENT)_definition.odl"
+  permissions: "0644"
+- source: "odl/$(COMPONENT)_mapping.odl"
+  destination: "/etc/amx/tr181-device/extensions/01_device-logical_mapping.odl"
+  permissions: "0644"
+- source: "odl/$(COMPONENT)_caps.odl"
+  destination: "/etc/amx/$(COMPONENT)/$(COMPONENT)_caps.odl"
+  permissions: "0644"
+- source: "odl/defaults.gw.d/*.odl"
+  destination: "/etc/amx/$(COMPONENT)/defaults.gw.d/"
+  permissions: "0644"
+  only: CONFIG_GATEWAY
+- source: "odl/defaults.ap.d/*.odl"
+  destination: "/etc/amx/$(COMPONENT)/defaults.ap.d/"
+  permissions: "0644"
+  only: CONFIG_ACCESSPOINT
+- source: "/etc/amx/$(COMPONENT)/defaults.gw.d"
+  destination: "/etc/amx/$(COMPONENT)/defaults.d"
+  symbolic: True
+  only: CONFIG_GATEWAY
+- source: "/etc/amx/$(COMPONENT)/defaults.ap.d"
+  destination: "/etc/amx/$(COMPONENT)/defaults.d"
+  symbolic: True
+  only: CONFIG_ACCESSPOINT & !CONFIG_GATEWAY
+- source: "$(BINDIR)/amxrt"
+  destination: "$(BINDIR)/$(COMPONENT)"
+  symbolic: "True"
+- source: "acl/admin/$(COMPONENT).json"
+  destination: "$(ACLDIR)/admin/$(COMPONENT).json"
+  permissions: "0660"
+- source: "scripts/$(COMPONENT).sh"
+  destination: "$(INITDIR)/$(COMPONENT)"
+  permissions: "0755"
+  debug:
+    order: $(CONFIG_SAH_AMX_TR181_LOGICAL_ORDER)
+  init:
+    start: $(CONFIG_SAH_AMX_TR181_LOGICAL_ORDER)
+    stop: $(CONFIG_SAH_AMX_TR181_LOGICAL_ORDER)
+
+dependencies:
+  compile:
+  - name: "libamxb"
+    min: "*"
+  - name: "libamxc"
+    min: "*"
+  - name: "libamxd"
+    min: "*"
+  - name: "libamxo"
+    min: "*"
+  - name: "libamxp"
+    min: "*"
+  - name: "libsahtrace"
+    min: "*"
+  - name: "libnetmodel"
+    min: "*"
+
+  runtime:
+  - name: "libamxb"
+  - name: "libamxc"
+  - name: "libamxd"
+  - name: "libamxo"
+  - name: "libamxp"
+  - name: "libsahtrace"
+  - name: "libnetmodel"
+  - name: "amxrt"
+  - name: "mod-dmstats"
+  - name: "mod-netmodel"
+
+doc:
+  parser: "amx"
+  odl:
+    - "odl/$(COMPONENT).odl"
