@@ -96,17 +96,6 @@ doc:
 	$(MAKE) -C doc doc
 
 	$(eval ODLFILES += odl/$(COMPONENT).odl)
-	$(eval ODLFILES += odl/$(COMPONENT)_definition.odl)
-	$(eval ODLFILES += odl/$(COMPONENT)_mapping.odl)
-	$(eval ODLFILES += odl/$(COMPONENT)_caps.odl)
-ifeq ($(CONFIG_GATEWAY),y)
-	# expand/substitute source wildcard instead of using destination directory: the destination directory can contain files from another artifact not intended for pcb_docgen use
-	$(eval ODLFILES += $(wildcard odl/defaults.gw.d/*.odl))
-endif
-ifeq ($(CONFIG_ACCESSPOINT),y)
-	# expand/substitute source wildcard instead of using destination directory: the destination directory can contain files from another artifact not intended for pcb_docgen use
-	$(eval ODLFILES += $(wildcard odl/defaults.ap.d/*.odl))
-endif
 
 	mkdir -p output/xml
 	mkdir -p output/html
