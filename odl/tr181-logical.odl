@@ -7,8 +7,6 @@
     storage-type = "odl";
     storage-path = "${rw_data_path}/${name}";
 
-    // prefix for vendor specific objects and/or parameters
-
     import-dbg = false;
     dm-events-before-start = true;
     odl = {
