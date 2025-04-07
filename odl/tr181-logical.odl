@@ -7,9 +7,6 @@
     storage-type = "odl";
     storage-path = "${rw_data_path}/${name}";
 
-    // prefix for vendor specific objects and/or parameters
-    prefix_ = "X_PRPL-COM_";
-
     import-dbg = false;
     dm-events-before-start = true;
     odl = {
