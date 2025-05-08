@@ -4,7 +4,7 @@ short_description: "logical interface plugin"
 long_description: "This plugin models the concept of logical interfaces in a TR181 interface hierarchy. It should allow the service to subscribe to a high level interface(wan, lan, guest) without having to deal with the underlying logic."
 
 type: plugin
-category: amx
+category: tr181-manager
 
 urls:
   opensource: "https://gitlab.com/prpl-foundation/components/core/plugins/tr181-logical"
