@@ -36,6 +36,20 @@ configs:
     default: "tr181_app"
     type: string
     description: "Group will be used for the tr181 logical plugin"
+  CONFIG_SAH_AMX_TR181_LOGICAL_MODE:
+    depends_on:
+      - CONFIG_SAH_AMX_TR181_LOGICAL
+    default: CONFIG_SAH_AMX_TR181_LOGICAL_MODE_GATEWAY
+    type: choice
+    description: "Select between Gateway and Extender modes"
+    options:
+      CONFIG_SAH_AMX_TR181_LOGICAL_MODE_GATEWAY:
+        type: bool
+        description: Build in Gateway mode
+      CONFIG_SAH_AMX_TR181_LOGICAL_MODE_EXTENDER:
+        type: bool
+        description: Build in Extender mode
+
 
 makefiles:
   compile:
@@ -76,19 +90,19 @@ artifacts:
 - source: "odl/defaults.gw.d/*.odl"
   destination: "/etc/amx/$(COMPONENT)/defaults.gw.d/"
   permissions: "0644"
-  only: CONFIG_GATEWAY
+  only: CONFIG_SAH_AMX_TR181_LOGICAL_MODE_GATEWAY
 - source: "odl/defaults.ap.d/*.odl"
   destination: "/etc/amx/$(COMPONENT)/defaults.ap.d/"
   permissions: "0644"
-  only: CONFIG_ACCESSPOINT
+  only: CONFIG_SAH_AMX_TR181_LOGICAL_MODE_EXTENDER
 - source: "/etc/amx/$(COMPONENT)/defaults.gw.d"
   destination: "/etc/amx/$(COMPONENT)/defaults.d"
   symbolic: True
-  only: CONFIG_GATEWAY
+  only: CONFIG_SAH_AMX_TR181_LOGICAL_MODE_GATEWAY
 - source: "/etc/amx/$(COMPONENT)/defaults.ap.d"
   destination: "/etc/amx/$(COMPONENT)/defaults.d"
   symbolic: True
-  only: CONFIG_ACCESSPOINT & !CONFIG_GATEWAY
+  only: CONFIG_SAH_AMX_TR181_LOGICAL_MODE_EXTENDER & !CONFIG_SAH_AMX_TR181_LOGICAL_MODE_GATEWAY
 - source: "$(BINDIR)/amxrt"
   destination: "$(BINDIR)/$(COMPONENT)"
   symbolic: "True"
