@@ -4,9 +4,5 @@
             parameter 'Enable' = true;
             parameter 'LowerLayers' = "${ip_intf_lan}";
         }
-        instance add (Alias = "wan", Name = "wan") {
-            parameter 'Enable' = true;
-            parameter 'LowerLayers' = "${ip_intf_lan}";
-        }
     }
 }
